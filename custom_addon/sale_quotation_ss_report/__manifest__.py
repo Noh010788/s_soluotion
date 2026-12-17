@@ -12,6 +12,7 @@
         "report/delivery_slip_report.xml",
         "report/invoice_report.xml",
         "views/invoice_line_views.xml",
+        "views/sale_order_views.xml",
     ],
     "installable": True,
     "application": False,

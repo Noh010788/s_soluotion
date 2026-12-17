@@ -22,6 +22,7 @@
         <xpath expr="//t[@t-call='web.external_layout']" position="replace">
             <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
             <t t-set="bank_partner" t-value="doc.company_id.partner_id if doc.company_id.partner_id.bank_ids else (doc.company_id.parent_id.partner_id if doc.company_id.parent_id and doc.company_id.parent_id.partner_id.bank_ids else doc.company_id.partner_id)"/>
+            <t t-set="quotation_bank" t-value="doc.quotation_bank_id or (bank_partner.bank_ids[:1] if bank_partner.bank_ids else False)"/>
             <t t-set="quote_no" t-value="'SSS/%s/%s' % (doc.name[-3:], (doc.date_order or doc.create_date).strftime('%Y')) if doc.name else ''"/>
             <t t-set="lines_to_report" t-value="doc._get_order_lines_to_report()"/>
             <t t-call="web.basic_layout">
@@ -329,14 +330,14 @@
                                 <td t-att-colspan="6 if show_discount else 5" class="ss_center" style="height: 62px;">
                                     <div>
                                         ຮູບແບບການຊຳລະເງິນ ຊື່ບັນຊີ:
-                                        <span t-if="bank_partner.bank_ids" t-out="bank_partner.bank_ids[0].acc_holder_name or bank_partner.name"/>
+                                        <span t-if="quotation_bank" t-out="quotation_bank.acc_holder_name or quotation_bank.partner_id.name"/>
                                         <span t-else="" t-field="doc.company_id.name"/>
                                     </div>
                                     <div>
                                         ເລກບັນຊີ:
-                                        <span t-if="bank_partner.bank_ids" t-field="bank_partner.bank_ids[0].acc_number"/>
-                                        <span t-if="bank_partner.bank_ids">
-                                            (<span t-field="bank_partner.bank_ids[0].bank_id.name"/>)
+                                        <span t-if="quotation_bank" t-field="quotation_bank.acc_number"/>
+                                        <span t-if="quotation_bank">
+                                            (<span t-field="quotation_bank.bank_id.name"/>)
                                         </span>
                                     </div>
                                 </td>

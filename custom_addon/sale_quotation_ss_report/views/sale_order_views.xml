@@ -6,8 +6,9 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="quotation_company_partner_id" invisible="1"/>
                 <field name="quotation_bank_id"
-                       domain="[('partner_id', '=', company_id.partner_id)]"
+                       domain="[('partner_id', '=', quotation_company_partner_id)]"
                        options="{'no_create': True, 'no_create_edit': True}"
                        placeholder="Select bank for quotation"/>
             </xpath>
